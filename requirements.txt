@@ -1,0 +1,13 @@
+google-genai
+openai
+pandas
+numpy
+scipy
+matplotlib
+seaborn
+python-dotenv
+statsmodels
+pyarrow
+tqdm
+requests
+jinja2
