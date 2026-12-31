@@ -1,0 +1,38 @@
+\begin{table}[h]
+\centering
+{\scriptsize\setlength{\tabcolsep}{7pt}
+\begin{tabular}{lcccccc}
+\toprule
+\cellcolor{blue!10} & \multicolumn{3}{c}{\cellcolor{blue!10}\textbf{\boldmath Dataset 1}} & \multicolumn{3}{c}{\cellcolor{blue!10}\textbf{\boldmath Dataset 2}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\cellcolor{blue!10}\textbf{\boldmath Judge} & \cellcolor{blue!10}\textbf{\boldmath maj.} & \cellcolor{blue!10}\textbf{\boldmath one} & \cellcolor{blue!10}\textbf{\boldmath blk.} & \cellcolor{blue!10}\textbf{\boldmath maj.} & \cellcolor{blue!10}\textbf{\boldmath one} & \cellcolor{blue!10}\textbf{\boldmath blk.} \\
+\midrule
+google/gemma-3-12b-it & 0.87 & 0.87 & 0.90 & 0.63 & 0.62 & 0.64 \\
+\addlinespace[2pt]
+google/gemma-3-27b-it & 0.87 & 0.86 & 0.90 & 0.64 & 0.63 & 0.64 \\
+\addlinespace[2pt]
+\mdl{google/gemma-4-}{26B-A4B-it} & 0.69 & 0.69 & 0.89 & 0.62 & 0.62 & 0.64 \\
+\addlinespace[2pt]
+\mdl{meta-llama/Llama-}{3.3-70B-Instruct} & 0.84 & 0.84 & 0.90 & 0.64 & 0.63 & 0.64 \\
+\addlinespace[2pt]
+\mdl{meta-llama/Llama-4-}{Scout-17B-16E-Instruct} & 0.87 & 0.87 & 0.90 & 0.64 & 0.63 & 0.64 \\
+\addlinespace[2pt]
+\mdl{Qwen/Qwen3-14B}{(thinking off)} & 0.77 & 0.77 & 0.89 & 0.63 & 0.62 & 0.64 \\
+\addlinespace[2pt]
+\mdl{Qwen/Qwen3-14B}{(thinking on)} & 0.80 & 0.80 & 0.89 & 0.63 & 0.63 & 0.64 \\
+\addlinespace[2pt]
+\mdl{Qwen/Qwen3-235B-}{A22B-Instruct-2507} & 0.77 & 0.76 & 0.90 & 0.63 & 0.63 & 0.64 \\
+\addlinespace[2pt]
+openai/gpt-oss-120b & 0.66 & 0.65 & 0.89 & 0.58 & 0.59 & 0.63 \\
+\addlinespace[2pt]
+\mdl{deepseek-ai/DeepSeek-}{V4.1-Flash-1214} & 0.51 & 0.52 & 0.88 & 0.53 & 0.52 & 0.58 \\
+\midrule
+Mean error correlation & 0.46 & 0.45 & -- & 0.50 & 0.47 & -- \\
+All ten agree & 0.29 & 0.28 & -- & 0.71 & 0.69 & -- \\
+Right when all agree & 0.88 & 0.88 & -- & 0.59 & 0.59 & -- \\
+All ten accept, tests fail & 0.04 & 0.04 & -- & 0.57 & 0.55 & -- \\
+\bottomrule
+\end{tabular}\par}
+\caption{Equal sample counts: the panel analysis repeated with one random valid sample from every judge on both datasets, averaged over 300 draws. Top: peer-disagreement AUROC among acceptances with majority verdicts (maj.), with one sample (one), and the block reference of Table~\ref{tab:indep} with one sample (blk.). Bottom: the mean correlation of verdicts over judge pairs among unresolved attempts, the share of trajectories on which all ten judges agree, the share of those on which they are right, and the share of unresolved attempts that all ten accept.}
+\label{tab:single}
+\end{table}

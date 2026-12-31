@@ -1,0 +1,33 @@
+\begin{table}[t]
+\centering
+{\scriptsize\setlength{\tabcolsep}{6.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+\cellcolor{blue!10} & \multicolumn{2}{c}{\cellcolor{blue!10}\textbf{\boldmath Dataset 1, unresolved}} & \multicolumn{2}{c}{\cellcolor{blue!10}\textbf{\boldmath Dataset 2, unresolved}} & \multicolumn{2}{c}{\cellcolor{blue!10}\textbf{\boldmath Patch swap}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+\cellcolor{blue!10}\textbf{\boldmath Judge} & \cellcolor{blue!10}\textbf{\boldmath misses} & \cellcolor{blue!10}\textbf{\boldmath edits} & \cellcolor{blue!10}\textbf{\boldmath misses} & \cellcolor{blue!10}\textbf{\boldmath edits} & \cellcolor{blue!10}\textbf{\boldmath own} & \cellcolor{blue!10}\textbf{\boldmath other} \\
+\midrule
+google/gemma-3-12b-it & \cis{0.54}{0.42, 0.66} & \cis{0.81}{0.74, 0.87} & \cis{0.86}{0.73, 0.97} & \cis{0.97}{0.95, 0.99} & \cis{0.66}{0.59, 0.72} & \cis{0.39}{0.33, 0.46} \\
+\addlinespace[2pt]
+google/gemma-3-27b-it & \cis{0.50}{0.38, 0.63} & \cis{0.78}{0.71, 0.85} & \cis{0.87}{0.76, 0.97} & \cis{0.98}{0.95, 0.99} & \cis{0.63}{0.56, 0.70} & \cis{0.46}{0.40, 0.53} \\
+\addlinespace[2pt]
+\mdl{google/gemma-4-}{26B-A4B-it} & \cis{0.08}{0.02, 0.15} & \cis{0.21}{0.15, 0.27} & \cis{0.82}{0.69, 0.94} & \cis{0.96}{0.92, 0.98} & -- & -- \\
+\addlinespace[2pt]
+\mdl{meta-llama/Llama-}{3.3-70B-Instruct} & \cis{0.43}{0.32, 0.55} & \cis{0.76}{0.69, 0.82} & \cis{0.86}{0.73, 0.97} & \cis{0.99}{0.98, 1.00} & -- & -- \\
+\addlinespace[2pt]
+\mdl{meta-llama/Llama-4-}{Scout-17B-16E-Instruct} & \cis{0.65}{0.54, 0.76} & \cis{0.90}{0.85, 0.94} & \cis{0.90}{0.78, 1.00} & \cis{0.99}{0.97, 1.00} & -- & -- \\
+\addlinespace[2pt]
+\mdl{Qwen/Qwen3-14B}{(thinking off)} & \cis{0.15}{0.08, 0.23} & \cis{0.39}{0.33, 0.47} & \cis{0.78}{0.65, 0.90} & \cis{0.95}{0.92, 0.98} & \cis{0.36}{0.31, 0.42} & \cis{0.01}{0.00, 0.01} \\
+\addlinespace[2pt]
+\mdl{Qwen/Qwen3-14B}{(thinking on)} & \cis{0.25}{0.16, 0.35} & \cis{0.52}{0.46, 0.58} & \cis{0.83}{0.71, 0.94} & \cis{0.97}{0.96, 0.99} & \cis{0.43}{0.38, 0.48} & \cis{0.02}{0.01, 0.03} \\
+\addlinespace[2pt]
+\mdl{Qwen/Qwen3-235B-}{A22B-Instruct-2507} & \cis{0.16}{0.08, 0.23} & \cis{0.33}{0.26, 0.40} & \cis{0.79}{0.65, 0.90} & \cis{0.99}{0.98, 1.00} & -- & -- \\
+\addlinespace[2pt]
+openai/gpt-oss-120b & \cis{0.05}{0.01, 0.10} & \cis{0.23}{0.17, 0.29} & \cis{0.70}{0.55, 0.83} & \cis{0.79}{0.74, 0.84} & -- & -- \\
+\addlinespace[2pt]
+\mdl{deepseek-ai/DeepSeek-}{V4.1-Flash-1214} & \cis{0.01}{0.00, 0.02} & \cis{0.12}{0.07, 0.17} & \cis{0.34}{0.21, 0.48} & \cis{0.66}{0.59, 0.73} & \cis{0.17}{0.14, 0.20} & \cis{0.00}{0.00, 0.00} \\
+\bottomrule
+\end{tabular}\par}
+\caption{Relevance and patch-swap checks: share of samples saying \textsc{resolved}, using the sampling weights. Columns two to five use only \emph{unresolved} attempts with a non-empty patch, split into patches that miss or edit any file that the reference fix edits. The last two columns (Dataset~1, 300 trajectories) compare each judge on the original transcript and with the final patch swapped for one from another task. Group sizes are 71 (misses) and 188 (edits) on Dataset~1, and 42 and 257 on Dataset~2. Brackets are 95\% bootstrap intervals.}
+\label{tab:overlap}
+\end{table}

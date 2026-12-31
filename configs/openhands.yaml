@@ -1,0 +1,10 @@
+# Second dataset: OpenHands + Qwen3-Coder-480B on SWE-rebench issues (~48% resolved, vs 17% for the SWE-agent data).
+# Reuses every judge and setting from configs/config.yaml; only the data and the (tighter) per-turn truncation differ.
+#   python src/prepare_data.py --config configs/openhands.yaml
+#   python src/run_judges.py --config configs/openhands.yaml --judge ...
+base: config.yaml
+root: results/openhands
+dataset: {name: nebius/SWE-rebench-openhands-trajectories, kind: openhands, gold_name: nebius/SWE-rebench}
+prompt:
+  max_chars_per_turn: 450     # OpenHands runs are ~3x longer (median 175k raw chars): shorter turns keep prompts in 32k tokens
+  first_turn_chars: 3500      # but never cut the issue statement

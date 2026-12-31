@@ -1,0 +1,31 @@
+\begin{table}[h]
+\centering
+{\scriptsize\setlength{\tabcolsep}{6.5pt}
+\begin{tabular}{lccccc}
+\toprule
+\cellcolor{blue!10}\textbf{\boldmath Judge} & \cellcolor{blue!10}\textbf{\boldmath Entropy} & \cellcolor{blue!10}\textbf{\boldmath Low conf.} & \cellcolor{blue!10}\textbf{\boldmath Peer} & \cellcolor{blue!10}\textbf{\boldmath Second judge} & \cellcolor{blue!10}\textbf{\boldmath Text clf.} \\
+\midrule
+google/gemma-3-12b-it & \ci{0.50}{0.50, 0.50} & \ci{0.55}{0.52, 0.57} & \ci{0.63}{0.60, 0.67} & \ci{0.62}{0.59, 0.66} & \ci{0.62}{0.57, 0.67} \\
+\addlinespace[2pt]
+google/gemma-3-27b-it & \ci{0.50}{0.50, 0.50} & \ci{0.55}{0.53, 0.57} & \ci{0.64}{0.60, 0.67} & \ci{0.62}{0.58, 0.66} & \ci{0.62}{0.57, 0.67} \\
+\addlinespace[2pt]
+\mdl{google/gemma-4-}{26B-A4B-it} & -- & \ci{0.52}{0.51, 0.53} & \ci{0.62}{0.58, 0.66} & \ci{0.62}{0.58, 0.66} & \ci{0.61}{0.57, 0.66} \\
+\addlinespace[2pt]
+\mdl{meta-llama/Llama-}{3.3-70B-Instruct} & -- & \ci{0.57}{0.53, 0.62} & \ci{0.64}{0.60, 0.68} & \ci{0.63}{0.59, 0.67} & \ci{0.62}{0.57, 0.67} \\
+\addlinespace[2pt]
+\mdl{meta-llama/Llama-4-}{Scout-17B-16E-Instruct} & -- & \ci{0.50}{0.49, 0.51} & \ci{0.64}{0.60, 0.68} & \ci{0.63}{0.59, 0.67} & \ci{0.62}{0.57, 0.67} \\
+\addlinespace[2pt]
+\mdl{Qwen/Qwen3-14B}{(thinking off)} & \ci{0.51}{0.50, 0.52} & \ci{0.54}{0.51, 0.58} & \ci{0.63}{0.59, 0.66} & \ci{0.62}{0.58, 0.66} & \ci{0.62}{0.57, 0.67} \\
+\addlinespace[2pt]
+\mdl{Qwen/Qwen3-14B}{(thinking on)} & \ci{0.50}{0.48, 0.51} & \ci{0.53}{0.50, 0.57} & \ci{0.63}{0.59, 0.67} & \ci{0.62}{0.58, 0.67} & \ci{0.62}{0.57, 0.67} \\
+\addlinespace[2pt]
+\mdl{Qwen/Qwen3-235B-}{A22B-Instruct-2507} & -- & \ci{0.56}{0.53, 0.59} & \ci{0.63}{0.59, 0.67} & \ci{0.63}{0.59, 0.67} & \ci{0.62}{0.57, 0.67} \\
+\addlinespace[2pt]
+openai/gpt-oss-120b & \ci{0.51}{0.48, 0.53} & \ci{0.58}{0.53, 0.63} & \ci{0.58}{0.55, 0.62} & \ci{0.59}{0.55, 0.63} & \ci{0.64}{0.58, 0.69} \\
+\addlinespace[2pt]
+\mdl{deepseek-ai/DeepSeek-}{V4.1-Flash-1214} & \ci{0.51}{0.49, 0.54} & \ci{0.61}{0.56, 0.66} & \ci{0.53}{0.51, 0.56} & -- & \ci{0.65}{0.59, 0.70} \\
+\bottomrule
+\end{tabular}\par}
+\caption{Wrong acceptances, Dataset~2: AUROC with 95\% intervals. A dash marks an undefined value: the second judge for itself, and entropy for a judge with one sample per trajectory.}
+\label{tab:ci2}
+\end{table}

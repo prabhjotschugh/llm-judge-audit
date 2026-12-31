@@ -1,0 +1,7 @@
+# Dataset 2 with the final patch re-ordered (source edits first, scratch/test files last) and a higher patch limit.
+base: openhands.yaml
+root: results/openhands_fixed
+sample_root: results/openhands
+prompt:
+  patch_order: source_first
+  max_patch_chars: 30000

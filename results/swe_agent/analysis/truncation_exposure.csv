@@ -1,0 +1,2 @@
+trajectories,per_turn_limit_chars,patch_limit_chars,patches_truncated,share_patches_truncated,median_patch_chars,mean_share_environment_turns_truncated,mean_share_of_last_12_environment_turns_truncated,trajectories_with_any_of_last_12_truncated,prompt_chars_q25,prompt_chars_median,prompt_chars_q75
+600,2000,6000,11,0.018333333333333333,801.0,0.4005629141814936,0.43262734487734483,0.9366666666666666,14619.75,22073.5,33826.75

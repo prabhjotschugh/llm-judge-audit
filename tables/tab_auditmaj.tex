@@ -1,0 +1,33 @@
+\begin{table}[h]
+\centering
+{\scriptsize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccccc}
+\toprule
+\cellcolor{blue!10} & \multicolumn{3}{c}{\cellcolor{blue!10}\textbf{\boldmath Dataset 1}} & \multicolumn{3}{c}{\cellcolor{blue!10}\textbf{\boldmath Dataset 2}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\cellcolor{blue!10}\textbf{\boldmath Judge} & \cellcolor{blue!10}\textbf{\boldmath $J$} & \cellcolor{blue!10}\textbf{\boldmath 50} & \cellcolor{blue!10}\textbf{\boldmath 200} & \cellcolor{blue!10}\textbf{\boldmath $J$} & \cellcolor{blue!10}\textbf{\boldmath 50} & \cellcolor{blue!10}\textbf{\boldmath 200} \\
+\midrule
+google/gemma-3-12b-it & 0.31/0.32 & 56/55 & 98/98 & 0.04/0.04 & 100/100 & 100/100 \\
+\addlinespace[2pt]
+google/gemma-3-27b-it & 0.34/0.34 & 45/48 & 94/96 & 0.03/0.03 & 100/100 & 100/100 \\
+\addlinespace[2pt]
+\mdl{google/gemma-4-}{26B-A4B-it} & 0.59/0.59 & 1/1 & 0/0 & 0.07 & 100 & 100 \\
+\addlinespace[2pt]
+\mdl{meta-llama/Llama-}{3.3-70B-Instruct} & 0.41/0.41 & 20/21 & 57/58 & 0.02 & 100 & 100 \\
+\addlinespace[2pt]
+\mdl{meta-llama/Llama-4-}{Scout-17B-16E-Instruct} & 0.27/0.27 & 88/87 & 100/100 & 0.02 & 100 & 100 \\
+\addlinespace[2pt]
+\mdl{Qwen/Qwen3-14B}{(thinking off)} & 0.57/0.58 & 1/1 & 0/0 & 0.07/0.06 & 100/100 & 100/100 \\
+\addlinespace[2pt]
+\mdl{Qwen/Qwen3-14B}{(thinking on)} & 0.55/0.55 & 1/1 & 0/0 & 0.04/0.05 & 100/100 & 100/100 \\
+\addlinespace[2pt]
+\mdl{Qwen/Qwen3-235B-}{A22B-Instruct-2507} & 0.57/0.57 & 1/1 & 0/0 & 0.04 & 100 & 100 \\
+\addlinespace[2pt]
+openai/gpt-oss-120b & 0.64/0.65 & 0/0 & 0/0 & 0.14/0.17 & 96/94 & 100/100 \\
+\addlinespace[2pt]
+\mdl{deepseek-ai/DeepSeek-}{V4.1-Flash-1214} & 0.58/0.58 & 1/1 & 0/0 & 0.25/0.25 & 64/66 & 99/100 \\
+\bottomrule
+\end{tabular}\par}
+\caption{The audit of Section~\ref{sec:audit} with one sample against the majority verdict (written one/majority): $J$, and the percentage of audits that fail the judge at 50 and at 200 test results. One value: the judge has a single sample there, so there is no majority to compare.}
+\label{tab:auditmaj}
+\end{table}

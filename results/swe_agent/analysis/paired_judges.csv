@@ -1,0 +1,2 @@
+a,b,n,delta_acc,delta_acc_lo,delta_acc_hi,delta_acc_misleading,delta_acc_misleading_lo,delta_acc_misleading_hi,delta_acc_typical,delta_acc_typical_lo,delta_acc_typical_hi
+qwen3-14b-local,qwen3-14b-think-local,600,0.004,-0.022025000000000003,0.028333333333333332,0.032,-0.006666666666666667,0.06933333333333333,-0.024000000000000004,-0.05866666666666666,0.00933333333333333

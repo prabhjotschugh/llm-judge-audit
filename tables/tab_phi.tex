@@ -1,0 +1,31 @@
+\begin{table}[h]
+\centering
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccccccc}
+\toprule
+\cellcolor{blue!10} & \cellcolor{blue!10}\textbf{\boldmath 1} & \cellcolor{blue!10}\textbf{\boldmath 2} & \cellcolor{blue!10}\textbf{\boldmath 3} & \cellcolor{blue!10}\textbf{\boldmath 4} & \cellcolor{blue!10}\textbf{\boldmath 5} & \cellcolor{blue!10}\textbf{\boldmath 6} & \cellcolor{blue!10}\textbf{\boldmath 7} & \cellcolor{blue!10}\textbf{\boldmath 8} & \cellcolor{blue!10}\textbf{\boldmath 9} & \cellcolor{blue!10}\textbf{\boldmath 10} \\
+\midrule
+1. google/gemma-3-12b-it &  & 0.58 & 0.73 & 0.62 & 0.41 & 0.58 & 0.60 & 0.68 & 0.36 & 0.25 \\
+\addlinespace[2pt]
+2. google/gemma-3-27b-it & 0.74 &  & 0.66 & 0.62 & 0.45 & 0.54 & 0.66 & 0.61 & 0.39 & 0.27 \\
+\addlinespace[2pt]
+3. google/gemma-4-26B-A4B-it & 0.26 & 0.32 &  & 0.62 & 0.46 & 0.63 & 0.69 & 0.68 & 0.37 & 0.28 \\
+\addlinespace[2pt]
+4. meta-llama/Llama-3.3-70B-Instruct & 0.73 & 0.71 & 0.36 &  & 0.55 & 0.55 & 0.67 & 0.75 & 0.32 & 0.22 \\
+\addlinespace[2pt]
+5. meta-llama/Llama-4-Scout-17B-16E-Instruct & 0.64 & 0.64 & 0.26 & 0.61 &  & 0.44 & 0.67 & 0.44 & 0.30 & 0.21 \\
+\addlinespace[2pt]
+6. Qwen/Qwen3-14B (thinking off) & 0.45 & 0.48 & 0.49 & 0.50 & 0.38 &  & 0.71 & 0.65 & 0.37 & 0.29 \\
+\addlinespace[2pt]
+7. Qwen/Qwen3-14B (thinking on) & 0.54 & 0.57 & 0.45 & 0.61 & 0.45 & 0.67 &  & 0.79 & 0.34 & 0.25 \\
+\addlinespace[2pt]
+8. Qwen/Qwen3-235B-A22B-Instruct-2507 & 0.38 & 0.40 & 0.56 & 0.48 & 0.34 & 0.55 & 0.54 &  & 0.34 & 0.23 \\
+\addlinespace[2pt]
+9. openai/gpt-oss-120b & 0.29 & 0.32 & 0.57 & 0.36 & 0.26 & 0.51 & 0.49 & 0.62 &  & 0.49 \\
+\addlinespace[2pt]
+10. deepseek-ai/DeepSeek-V4.1-Flash-1214 & 0.16 & 0.21 & 0.57 & 0.23 & 0.17 & 0.34 & 0.30 & 0.47 & 0.65 &  \\
+\bottomrule
+\end{tabular}\par}
+\caption{Error correlation between judges: weighted correlation of majority verdicts among unresolved attempts, Dataset~1 below the diagonal and Dataset~2 above it. Columns are numbered as the rows. The mean over the 45 pairs is 0.46 [0.42, 0.50] on Dataset~1 and 0.50 [0.36, 0.59] on Dataset~2 (95\% bootstrap intervals).}
+\label{tab:phi}
+\end{table}

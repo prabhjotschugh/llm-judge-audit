@@ -1,0 +1,19 @@
+\begin{table}[h]
+\centering
+{\scriptsize\setlength{\tabcolsep}{7pt}
+\begin{tabular}{lccccc}
+\toprule
+\cellcolor{blue!10}\textbf{\boldmath Judge} & \cellcolor{blue!10}\textbf{\boldmath Base} & \cellcolor{blue!10}\textbf{\boldmath Temperature} & \cellcolor{blue!10}\textbf{\boldmath Reason first} & \cellcolor{blue!10}\textbf{\boldmath Two prompts} & \cellcolor{blue!10}\textbf{\boldmath Token prob.} \\
+\midrule
+google/gemma-3-12b-it & 0.50 & -- & 0.58 & 0.52 & 0.73 \\
+\addlinespace[2pt]
+google/gemma-3-27b-it & 0.52 & 0.50/0.51/0.52 & 0.58 & 0.50 & 0.70 \\
+\addlinespace[2pt]
+\mdl{Qwen/Qwen3-14B}{(thinking off)} & 0.55 & -- & 0.59 & 0.60 & 0.70 \\
+\addlinespace[2pt]
+\mdl{Qwen/Qwen3-14B}{(thinking on)} & 0.67 & 0.66/0.67/0.67 & -- & 0.71 & -- \\
+\bottomrule
+\end{tabular}\par}
+\caption{Other ways to read one judge's own doubt, Dataset~1, locally served judges: AUROC for wrong acceptances. Each column scores the acceptances of its own protocol, so columns are not paired. Temperature: entropy at 0.3/1.0/1.5 on 300 trajectories. Two prompts: entropy over samples from the base and a reworded prompt. Token prob.: one minus the probability of the verdict token in a single separate sample.}
+\label{tab:robust}
+\end{table}

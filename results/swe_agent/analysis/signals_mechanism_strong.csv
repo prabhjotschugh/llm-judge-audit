@@ -1,0 +1,7 @@
+judge,outcome,file_match,n,accepts_RESOLVED
+deepseek-v4.1-flash-hf,truly resolved,touches ALL gold files,164,0.6128048780487805
+deepseek-v4.1-flash-hf,truly resolved,touches NONE,12,0.38888888888888884
+deepseek-v4.1-flash-hf,truly resolved,touches SOME,112,0.6785714285714286
+deepseek-v4.1-flash-hf,truly unresolved,touches ALL gold files,100,0.14333333333333334
+deepseek-v4.1-flash-hf,truly unresolved,touches NONE,103,0.012944983818770225
+deepseek-v4.1-flash-hf,truly unresolved,touches SOME,88,0.1590909090909091

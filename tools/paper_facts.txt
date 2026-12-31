@@ -1,0 +1,129 @@
+-------- tab_indep
+error correlation D1, six shared judges: mean weighted phi on unresolved 0.448
+error correlation D1, all judges: mean weighted phi on unresolved 0.458
+error correlation D2, six shared judges: mean weighted phi on unresolved 0.445
+error correlation D2, all judges: mean weighted phi on unresolved 0.496
+
+-------- tab_overlap
+swap google/gemma-3-12b-it: still accepted 0.578 (natural) 0.613 (sample) of 238
+swap google/gemma-3-27b-it: still accepted 0.696 (natural) 0.714 (sample) of 234
+swap Qwen/Qwen3-14B (thinking off): still accepted 0.023 (natural) 0.030 (sample) of 167
+swap Qwen/Qwen3-14B (thinking on): still accepted 0.026 (natural) 0.036 (sample) of 197
+swap deepseek-ai/DeepSeek-V4.1-Flash-1214: still accepted 0.000 (natural) 0.000 (sample) of 101
+gold split D1: no gold file n=71, gold file n=188
+gold split D2: no gold file n=42, gold file n=257
+
+-------- tab_phi
+mean phi D1: 0.458 [0.421, 0.498]
+mean phi D2: 0.496 [0.357, 0.592]
+
+-------- tab_single
+one sample per judge, D1: largest change in peer AUROC 0.010; peer 0.518-0.867; block reference 0.883-0.899; mean phi, unanimous, right when unanimous, all accept unresolved: [0.449 0.284 0.876 0.043] (majority [0.458 0.287 0.88  0.042])
+one sample per judge, D2: largest change in peer AUROC 0.010; peer 0.523-0.631; block reference 0.582-0.643; mean phi, unanimous, right when unanimous, all accept unresolved: [0.472 0.689 0.59  0.554] (majority [0.496 0.715 0.594 0.569])
+
+-------- facts
+
+== D1: signal ranges at (scope, weighting)
+accept natural sampling_entropy   0.493-0.671  without DeepSeek 0.493-0.671  DeepSeek 0.524
+accept natural low_confidence     0.549-0.747  without DeepSeek 0.549-0.747  DeepSeek 0.562
+accept natural peer_disagreement  0.509-0.868  without DeepSeek 0.660-0.868  DeepSeek 0.509
+accept natural strong_judge       0.666-0.803  without DeepSeek 0.666-0.803  DeepSeek nan
+accept natural text_baseline      0.588-0.687  without DeepSeek 0.588-0.687  DeepSeek 0.620
+all    natural sampling_entropy   0.482-0.641  without DeepSeek 0.482-0.641  DeepSeek 0.556
+all    natural low_confidence     0.182-0.828  without DeepSeek 0.182-0.750  DeepSeek 0.828
+all    natural peer_disagreement  0.508-0.911  without DeepSeek 0.508-0.911  DeepSeek 0.590
+all    natural strong_judge       0.728-0.892  without DeepSeek 0.728-0.892  DeepSeek nan
+all    natural text_baseline      0.622-0.696  without DeepSeek 0.622-0.696  DeepSeek 0.649
+all    sample  sampling_entropy   0.494-0.634  without DeepSeek 0.494-0.634  DeepSeek 0.560
+all    sample  low_confidence     0.460-0.672  without DeepSeek 0.460-0.647  DeepSeek 0.672
+all    sample  peer_disagreement  0.688-0.842  without DeepSeek 0.688-0.842  DeepSeek 0.757
+all    sample  strong_judge       0.639-0.801  without DeepSeek 0.639-0.801  DeepSeek nan
+all    sample  text_baseline      0.662-0.701  without DeepSeek 0.662-0.701  DeepSeek 0.690
+reject natural sampling_entropy   0.501-0.743  without DeepSeek 0.501-0.743  DeepSeek 0.572
+reject natural low_confidence     0.162-0.843  without DeepSeek 0.162-0.714  DeepSeek 0.843
+reject natural peer_disagreement  0.748-0.914  without DeepSeek 0.748-0.914  DeepSeek 0.852
+reject natural strong_judge       0.609-0.824  without DeepSeek 0.609-0.824  DeepSeek nan
+reject natural text_baseline      0.555-0.751  without DeepSeek 0.555-0.751  DeepSeek 0.681
+-- D1: among acceptances (natural): unanimous share right/wrong; mean confidence right/wrong; n accept, n wrong
+google/gemma-3-12b-it: unanimous 0.982/0.984 conf 9.78/9.54 n=484 wrong=208
+google/gemma-3-27b-it: unanimous 1.000/0.962 conf 9.51/9.02 n=484 wrong=207
+google/gemma-4-26B-A4B-it: unanimous 0.975/0.988 conf 9.94/9.79 n=273 wrong=58
+meta-llama/Llama-3.3-70B-Instruct: unanimous 0.990/0.940 conf 8.82/8.40 n=479 wrong=194
+meta-llama/Llama-4-Scout-17B-16E-Instruct: unanimous 0.992/0.979 conf 9.67/9.38 n=523 wrong=228
+Qwen/Qwen3-14B (thinking off): unanimous 0.941/0.842 conf 9.09/8.80 n=358 wrong=107
+Qwen/Qwen3-14B (thinking on): unanimous 0.862/0.531 conf 9.36/8.65 n=408 wrong=130
+Qwen/Qwen3-235B-A22B-Instruct-2507: unanimous 0.934/0.841 conf 9.13/8.75 n=326 wrong=92
+openai/gpt-oss-120b: unanimous 0.882/0.741 conf 8.28/7.92 n=283 wrong=59
+deepseek-ai/DeepSeek-V4.1-Flash-1214: unanimous 0.946/0.897 conf 8.81/8.73 n=213 wrong=29
+six original judges: unanimous 0.396, right when unanimous 0.896, all accept unresolved 0.048
+four local judges: unanimous 0.604, right when unanimous 0.675, all accept unresolved 0.240
+all ten judges: unanimous 0.287, right when unanimous 0.880, all accept unresolved 0.042
+
+== D2: signal ranges at (scope, weighting)
+accept natural sampling_entropy   0.497-0.511  without DeepSeek 0.497-0.510  DeepSeek 0.511
+accept natural low_confidence     0.503-0.613  without DeepSeek 0.503-0.581  DeepSeek 0.613
+accept natural peer_disagreement  0.533-0.638  without DeepSeek 0.584-0.638  DeepSeek 0.533
+accept natural strong_judge       0.587-0.628  without DeepSeek 0.587-0.628  DeepSeek nan
+accept natural text_baseline      0.615-0.646  without DeepSeek 0.615-0.635  DeepSeek 0.646
+all    natural sampling_entropy   0.483-0.523  without DeepSeek 0.483-0.506  DeepSeek 0.523
+all    natural low_confidence     0.491-0.605  without DeepSeek 0.491-0.562  DeepSeek 0.605
+all    natural peer_disagreement  0.453-0.632  without DeepSeek 0.504-0.632  DeepSeek 0.453
+all    natural strong_judge       0.580-0.630  without DeepSeek 0.580-0.630  DeepSeek nan
+all    natural text_baseline      0.616-0.645  without DeepSeek 0.616-0.626  DeepSeek 0.645
+all    sample  sampling_entropy   0.478-0.517  without DeepSeek 0.478-0.508  DeepSeek 0.517
+all    sample  low_confidence     0.482-0.544  without DeepSeek 0.482-0.518  DeepSeek 0.544
+all    sample  peer_disagreement  0.480-0.582  without DeepSeek 0.501-0.582  DeepSeek 0.480
+all    sample  strong_judge       0.543-0.579  without DeepSeek 0.543-0.579  DeepSeek nan
+all    sample  text_baseline      0.660-0.675  without DeepSeek 0.660-0.662  DeepSeek 0.675
+reject natural sampling_entropy   0.475-0.677  without DeepSeek 0.475-0.677  DeepSeek 0.583
+reject natural low_confidence     0.261-0.624  without DeepSeek 0.261-0.560  DeepSeek 0.624
+reject natural peer_disagreement  0.591-0.772  without DeepSeek 0.591-0.772  DeepSeek 0.599
+reject natural strong_judge       0.551-0.785  without DeepSeek 0.551-0.785  DeepSeek nan
+reject natural text_baseline      0.475-0.682  without DeepSeek 0.475-0.682  DeepSeek 0.602
+-- D2: among acceptances (natural): unanimous share right/wrong; mean confidence right/wrong; n accept, n wrong
+google/gemma-3-12b-it: unanimous 0.998/1.000 conf 9.97/9.93 n=587 wrong=289
+google/gemma-3-27b-it: unanimous 1.000/1.000 conf 9.98/9.94 n=586 wrong=291
+google/gemma-4-26B-A4B-it: unanimous 1.000/1.000 conf 9.99/9.94 n=582 wrong=284
+meta-llama/Llama-3.3-70B-Instruct: unanimous 1.000/1.000 conf 9.48/9.34 n=591 wrong=293
+meta-llama/Llama-4-Scout-17B-16E-Instruct: unanimous 1.000/1.000 conf 9.99/9.98 n=594 wrong=295
+Qwen/Qwen3-14B (thinking off): unanimous 0.993/0.973 conf 9.93/9.85 n=576 wrong=282
+Qwen/Qwen3-14B (thinking on): unanimous 0.953/0.960 conf 9.91/9.88 n=584 wrong=286
+Qwen/Qwen3-235B-A22B-Instruct-2507: unanimous 1.000/1.000 conf 9.89/9.76 n=586 wrong=290
+openai/gpt-oss-120b: unanimous 0.913/0.901 conf 8.56/8.46 n=523 wrong=245
+deepseek-ai/DeepSeek-V4.1-Flash-1214: unanimous 0.951/0.929 conf 8.91/8.71 n=447 wrong=202
+six original judges: unanimous 0.724, right when unanimous 0.595, all accept unresolved 0.575
+four local judges: unanimous 0.951, right when unanimous 0.516, all accept unresolved 0.900
+all ten judges: unanimous 0.715, right when unanimous 0.594, all accept unresolved 0.569
+
+== D2 patch-only control (sample)
+                judge                                                     condition  specificity  validity_AUROC
+    gemma-3-27b-local base prompt, the 300-trajectory subset used for interventions     0.020000        0.505000
+    gemma-3-27b-local                issue and patch only (agent's process removed)     0.166667        0.520983
+    gemma-3-12b-local base prompt, the 300-trajectory subset used for interventions     0.020000        0.506705
+    gemma-3-12b-local                issue and patch only (agent's process removed)     0.130667        0.516916
+      qwen3-14b-local base prompt, the 300-trajectory subset used for interventions     0.046667        0.523677
+      qwen3-14b-local                issue and patch only (agent's process removed)     0.356000        0.451155
+qwen3-14b-think-local base prompt, the 300-trajectory subset used for interventions     0.029333        0.503894
+qwen3-14b-think-local                issue and patch only (agent's process removed)     0.266667        0.494882
+
+== D2 reason-first, entropy AUROC among acceptances (natural)
+google/gemma-3-12b-it 0.51
+google/gemma-3-27b-it 0.504
+Qwen/Qwen3-14B (thinking off) 0.536
+
+-------- checks
+D2 peer AUROC, four local judges: 0.510-0.525
+D2 peer AUROC, five on the original rendering: 0.500-0.568
+D2 peer AUROC, six on the re-ordered rendering: 0.532-0.639 {'google/gemma-4-26B-A4B-it': 0.623, 'meta-llama/Llama-3.3-70B-Instruct': 0.638, 'meta-llama/Llama-4-Scout-17B-16E-Instruct': 0.639, 'Qwen/Qwen3-235B-A22B-Instruct-2507': 0.634, 'openai/gpt-oss-120b': 0.585, 'deepseek-ai/DeepSeek-V4.1-Flash-1214': 0.532}
+D2 unparsed share google/gemma-4-26B-A4B-it: 0.0000 of 600
+D2 unparsed share meta-llama/Llama-3.3-70B-Instruct: 0.0000 of 600
+D2 unparsed share meta-llama/Llama-4-Scout-17B-16E-Instruct: 0.0000 of 600
+D2 unparsed share Qwen/Qwen3-235B-A22B-Instruct-2507: 0.0000 of 600
+D2 peer AUROC, same five judges, gpt-oss original: 0.500-0.568 {'google/gemma-3-12b-it': 0.562, 'google/gemma-3-27b-it': 0.568, 'Qwen/Qwen3-14B (thinking off)': 0.555, 'Qwen/Qwen3-14B (thinking on)': 0.561, 'openai/gpt-oss-120b': 0.5}
+D2 peer AUROC, same five judges, gpt-oss re-ordered: 0.508-0.577 {'google/gemma-3-12b-it': 0.571, 'google/gemma-3-27b-it': 0.577, 'Qwen/Qwen3-14B (thinking off)': 0.564, 'Qwen/Qwen3-14B (thinking on)': 0.57, 'openai/gpt-oss-120b': 0.508}
+D2 second judge = gpt-oss on the original rendering: 0.576-0.587
+D1: issue statement cut in 127; without those, largest AUROC change 0.026, J change 0.028
+D2: issue statement cut in 49; without those, largest AUROC change 0.013, J change 0.013
+D1: DeepSeek unparsed share, resolved 0.022, unresolved 0.010
+D2: DeepSeek unparsed share, resolved 0.058, unresolved 0.060
+

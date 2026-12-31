@@ -1,0 +1,2 @@
+unresolved_trajectories,"near_gold_patch(>=90% of gold lines, all files)",share_near_gold,false_accepts_by_all_but_two_judges,...of_which_near_gold,share_of_hard_false_accepts_near_gold,median_gold_line_recall_hard_vs_other
+300,2,0.006666666666666667,286,2,0.006993006993006993,0.07 vs 0.00

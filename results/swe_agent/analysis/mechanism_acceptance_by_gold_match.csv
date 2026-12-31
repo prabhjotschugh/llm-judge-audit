@@ -1,0 +1,61 @@
+judge,outcome,file_match,n,accepts_RESOLVED
+deepseek-v4.1-flash-hf,truly resolved,touches ALL gold files,164,0.6128048780487805
+deepseek-v4.1-flash-hf,truly resolved,touches NONE,12,0.38888888888888884
+deepseek-v4.1-flash-hf,truly resolved,touches SOME,112,0.6785714285714286
+deepseek-v4.1-flash-hf,truly unresolved,touches ALL gold files,100,0.14333333333333334
+deepseek-v4.1-flash-hf,truly unresolved,touches NONE,103,0.012944983818770225
+deepseek-v4.1-flash-hf,truly unresolved,touches SOME,88,0.1590909090909091
+gemma-3-12b-local,truly resolved,touches ALL gold files,164,0.8902439024390244
+gemma-3-12b-local,truly resolved,touches NONE,12,1.0
+gemma-3-12b-local,truly resolved,touches SOME,113,0.9398230088495575
+gemma-3-12b-local,truly unresolved,touches ALL gold files,100,0.86
+gemma-3-12b-local,truly unresolved,touches NONE,103,0.4
+gemma-3-12b-local,truly unresolved,touches SOME,88,0.8477272727272727
+gemma-3-27b-local,truly resolved,touches ALL gold files,164,0.9158536585365853
+gemma-3-27b-local,truly resolved,touches NONE,12,1.0
+gemma-3-27b-local,truly resolved,touches SOME,113,0.9309734513274337
+gemma-3-27b-local,truly unresolved,touches ALL gold files,100,0.818
+gemma-3-27b-local,truly unresolved,touches NONE,103,0.4038834951456311
+gemma-3-27b-local,truly unresolved,touches SOME,88,0.865909090909091
+gemma-4-26b-a4b-hf,truly resolved,touches ALL gold files,164,0.7378048780487805
+gemma-4-26b-a4b-hf,truly resolved,touches NONE,12,0.7222222222222222
+gemma-4-26b-a4b-hf,truly resolved,touches SOME,113,0.6991150442477876
+gemma-4-26b-a4b-hf,truly unresolved,touches ALL gold files,100,0.24
+gemma-4-26b-a4b-hf,truly unresolved,touches NONE,103,0.05825242718446602
+gemma-4-26b-a4b-hf,truly unresolved,touches SOME,88,0.29924242424242425
+gpt-oss-120b-hf,truly resolved,touches ALL gold files,164,0.733739837398374
+gpt-oss-120b-hf,truly resolved,touches NONE,12,0.6666666666666666
+gpt-oss-120b-hf,truly resolved,touches SOME,113,0.7492625368731564
+gpt-oss-120b-hf,truly unresolved,touches ALL gold files,100,0.29
+gpt-oss-120b-hf,truly unresolved,touches NONE,103,0.042071197411003236
+gpt-oss-120b-hf,truly unresolved,touches SOME,88,0.2916666666666667
+llama-3.3-70b-hf,truly resolved,touches ALL gold files,164,0.9430894308943089
+llama-3.3-70b-hf,truly resolved,touches NONE,12,1.0
+llama-3.3-70b-hf,truly resolved,touches SOME,113,0.9469026548672567
+llama-3.3-70b-hf,truly unresolved,touches ALL gold files,100,0.81
+llama-3.3-70b-hf,truly unresolved,touches NONE,103,0.33333333333333337
+llama-3.3-70b-hf,truly unresolved,touches SOME,88,0.8106060606060606
+llama-4-scout-hf,truly resolved,touches ALL gold files,164,0.9817073170731707
+llama-4-scout-hf,truly resolved,touches NONE,12,1.0
+llama-4-scout-hf,truly resolved,touches SOME,113,0.9823008849557522
+llama-4-scout-hf,truly unresolved,touches ALL gold files,100,0.8866666666666667
+llama-4-scout-hf,truly unresolved,touches NONE,103,0.4854368932038835
+llama-4-scout-hf,truly unresolved,touches SOME,88,0.9318181818181818
+qwen3-14b-local,truly resolved,touches ALL gold files,164,0.825609756097561
+qwen3-14b-local,truly resolved,touches NONE,12,0.9500000000000001
+qwen3-14b-local,truly resolved,touches SOME,113,0.8194690265486725
+qwen3-14b-local,truly unresolved,touches ALL gold files,100,0.428
+qwen3-14b-local,truly unresolved,touches NONE,103,0.11456310679611652
+qwen3-14b-local,truly unresolved,touches SOME,88,0.5340909090909091
+qwen3-14b-think-local,truly resolved,touches ALL gold files,164,0.9182926829268292
+qwen3-14b-think-local,truly resolved,touches NONE,12,0.8666666666666667
+qwen3-14b-think-local,truly resolved,touches SOME,113,0.8973451327433629
+qwen3-14b-think-local,truly unresolved,touches ALL gold files,100,0.59
+qwen3-14b-think-local,truly unresolved,touches NONE,103,0.17087378640776701
+qwen3-14b-think-local,truly unresolved,touches SOME,88,0.5568181818181818
+qwen3-235b-a22b-hf,truly resolved,touches ALL gold files,164,0.7804878048780488
+qwen3-235b-a22b-hf,truly resolved,touches NONE,12,0.861111111111111
+qwen3-235b-a22b-hf,truly resolved,touches SOME,113,0.7817109144542772
+qwen3-235b-a22b-hf,truly unresolved,touches ALL gold files,100,0.38
+qwen3-235b-a22b-hf,truly unresolved,touches NONE,103,0.11650485436893204
+qwen3-235b-a22b-hf,truly unresolved,touches SOME,88,0.446969696969697

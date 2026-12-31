@@ -1,0 +1,21 @@
+\begin{table}[h]
+\centering
+{\scriptsize\setlength{\tabcolsep}{7pt}
+\begin{tabular}{lcccccc}
+\toprule
+\cellcolor{blue!10} & \multicolumn{3}{c}{\cellcolor{blue!10}\textbf{\boldmath Dataset 1}} & \multicolumn{3}{c}{\cellcolor{blue!10}\textbf{\boldmath Dataset 2}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\cellcolor{blue!10}\textbf{\boldmath Stratum} & \cellcolor{blue!10}\textbf{\boldmath $N$} & \cellcolor{blue!10}\textbf{\boldmath share} & \cellcolor{blue!10}\textbf{\boldmath $w$} & \cellcolor{blue!10}\textbf{\boldmath $N$} & \cellcolor{blue!10}\textbf{\boldmath share} & \cellcolor{blue!10}\textbf{\boldmath $w$} \\
+\midrule
+Resolved, model badly wrong & 3{,}248 & 4.7\% & 0.19 & 7{,}947 & 12.2\% & 0.49 \\
+\addlinespace[2pt]
+Resolved, model not badly wrong & 9{,}742 & 14.2\% & 0.57 & 23{,}840 & 36.7\% & 1.47 \\
+\addlinespace[2pt]
+Unresolved, model badly wrong & 13{,}893 & 20.3\% & 0.81 & 8{,}309 & 12.8\% & 0.51 \\
+\addlinespace[2pt]
+Unresolved, model not badly wrong & 41{,}676 & 60.8\% & 2.43 & 24{,}926 & 38.3\% & 1.53 \\
+\bottomrule
+\end{tabular}\par}
+\caption{Sampling strata. $N$ is the number of eligible trajectories, share its fraction of them, and $w$ the weight of each of the 150 trajectories drawn from it, share/0.25. Kish effective sample size is 346 on Dataset~1 and 480 on Dataset~2.}
+\label{tab:weights}
+\end{table}

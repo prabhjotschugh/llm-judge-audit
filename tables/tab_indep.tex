@@ -1,0 +1,34 @@
+\begin{table}[h]
+\centering
+{\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccccccc}
+\toprule
+\cellcolor{blue!10} & \multicolumn{5}{c}{\cellcolor{blue!10}\textbf{\boldmath Dataset 1}} & \multicolumn{5}{c}{\cellcolor{blue!10}\textbf{\boldmath Dataset 2}} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+\cellcolor{blue!10} & \multicolumn{3}{c}{\cellcolor{blue!10}\textbf{\boldmath Peer}} & \multicolumn{2}{c}{\cellcolor{blue!10}\textbf{\boldmath Second}} & \multicolumn{3}{c}{\cellcolor{blue!10}\textbf{\boldmath Peer}} & \multicolumn{2}{c}{\cellcolor{blue!10}\textbf{\boldmath Second}} \\
+\cellcolor{blue!10}\textbf{\boldmath Judge} & \cellcolor{blue!10}\textbf{\boldmath obs.} & \cellcolor{blue!10}\textbf{\boldmath ind.} & \cellcolor{blue!10}\textbf{\boldmath blk.} & \cellcolor{blue!10}\textbf{\boldmath obs.} & \cellcolor{blue!10}\textbf{\boldmath ind.} & \cellcolor{blue!10}\textbf{\boldmath obs.} & \cellcolor{blue!10}\textbf{\boldmath ind.} & \cellcolor{blue!10}\textbf{\boldmath blk.} & \cellcolor{blue!10}\textbf{\boldmath obs.} & \cellcolor{blue!10}\textbf{\boldmath ind.} \\
+\midrule
+google/gemma-3-12b-it & 0.87 & 1.00 & 0.90 & 0.80 & 0.82 & 0.63 & 0.74 & 0.65 & 0.62 & 0.63 \\
+\addlinespace[2pt]
+google/gemma-3-27b-it & 0.87 & 1.00 & 0.90 & 0.80 & 0.81 & 0.64 & 0.75 & 0.65 & 0.62 & 0.64 \\
+\addlinespace[2pt]
+\mdl{google/gemma-4-}{26B-A4B-it} & 0.69 & 0.99 & 0.89 & 0.69 & 0.82 & 0.62 & 0.74 & 0.64 & 0.62 & 0.64 \\
+\addlinespace[2pt]
+\mdl{meta-llama/Llama-}{3.3-70B-Instruct} & 0.84 & 0.99 & 0.90 & 0.79 & 0.82 & 0.64 & 0.75 & 0.65 & 0.63 & 0.64 \\
+\addlinespace[2pt]
+\mdl{meta-llama/Llama-4-}{Scout-17B-16E-Instruct} & 0.87 & 0.99 & 0.90 & 0.80 & 0.81 & 0.64 & 0.75 & 0.65 & 0.63 & 0.64 \\
+\addlinespace[2pt]
+\mdl{Qwen/Qwen3-14B}{(thinking off)} & 0.77 & 0.99 & 0.89 & 0.75 & 0.81 & 0.63 & 0.74 & 0.64 & 0.62 & 0.64 \\
+\addlinespace[2pt]
+\mdl{Qwen/Qwen3-14B}{(thinking on)} & 0.80 & 0.99 & 0.89 & 0.78 & 0.81 & 0.63 & 0.74 & 0.65 & 0.62 & 0.64 \\
+\addlinespace[2pt]
+\mdl{Qwen/Qwen3-235B-}{A22B-Instruct-2507} & 0.77 & 0.99 & 0.90 & 0.74 & 0.82 & 0.63 & 0.74 & 0.65 & 0.63 & 0.64 \\
+\addlinespace[2pt]
+openai/gpt-oss-120b & 0.66 & 0.99 & 0.89 & 0.67 & 0.81 & 0.58 & 0.72 & 0.63 & 0.59 & 0.64 \\
+\addlinespace[2pt]
+\mdl{deepseek-ai/DeepSeek-}{V4.1-Flash-1214} & 0.51 & 0.99 & 0.88 & -- & -- & 0.53 & 0.69 & 0.59 & -- & -- \\
+\bottomrule
+\end{tabular}\par}
+\caption{Disagreement signals among acceptances: observed AUROC, and the reference in which each other judge keeps its accuracy at the natural mix but errs independently of the judge being checked, given the test outcome. The reference replaces the other judge's verdict with its verdict on a random trajectory of the same outcome, drawn with the sampling weights, and averages over 200 draws. ind.: every other judge draws its own donor trajectory, so all judges are independent of each other. blk.: the other judges share one donor, so they keep their dependence on each other and lose only that on the judge being checked.}
+\label{tab:indep}
+\end{table}

@@ -1,0 +1,43 @@
+\begin{table}[h]
+\centering
+{\scriptsize\setlength{\tabcolsep}{7pt}
+\begin{tabular}{lcccc}
+\toprule
+\cellcolor{blue!10}\textbf{\boldmath Attempts tested} & \cellcolor{blue!10}\textbf{\boldmath 5\%} & \cellcolor{blue!10}\textbf{\boldmath 10\%} & \cellcolor{blue!10}\textbf{\boldmath 20\%} & \cellcolor{blue!10}\textbf{\boldmath 30\%} \\
+\midrule
+\multicolumn{5}{l}{\emph{Dataset 1}} \\
+\addlinespace[2pt]
+Perfect ranking (ceiling) & 8 (7--17) & 17 (13--33) & 33 (26--66) & 50 (40--99) \\
+\addlinespace[2pt]
+Random choice & 5 & 10 & 20 & 30 \\
+\addlinespace[2pt]
+Re-sampling entropy & 7 (4--7) & 12 (9--14) & 22 (19--28) & 32 (29--41) \\
+\addlinespace[2pt]
+Low stated confidence & 7 (4--10) & 13 (10--17) & 25 (20--29) & 37 (34--42) \\
+\addlinespace[2pt]
+Peer disagreement & 7 (1--8) & 14 (6--17) & 28 (19--32) & 41 (32--46) \\
+\addlinespace[2pt]
+Second judge & 7 (6--8) & 13 (12--15) & 27 (24--31) & 40 (36--46) \\
+\addlinespace[2pt]
+Text classifier (needs labels) & 6 (5--7) & 13 (12--17) & 28 (24--38) & 40 (35--50) \\
+\addlinespace[2pt]
+\multicolumn{5}{l}{\emph{Dataset 2}} \\
+\addlinespace[2pt]
+Perfect ranking (ceiling) & 10 (10--12) & 20 (20--23) & 40 (40--47) & 60 (59--70) \\
+\addlinespace[2pt]
+Random choice & 5 & 10 & 20 & 30 \\
+\addlinespace[2pt]
+Re-sampling entropy & 5 (5--6) & 10 (10--11) & 20 (20--21) & 30 (30--31) \\
+\addlinespace[2pt]
+Low stated confidence & 7 (4--8) & 12 (10--15) & 24 (20--27) & 34 (30--38) \\
+\addlinespace[2pt]
+Peer disagreement & 8 (8--8) & 15 (14--16) & 30 (23--30) & 42 (33--43) \\
+\addlinespace[2pt]
+Second judge & 8 (8--8) & 16 (15--17) & 31 (29--31) & 41 (38--42) \\
+\addlinespace[2pt]
+Text classifier (needs labels) & 4 (3--4) & 10 (10--12) & 21 (21--25) & 34 (33--37) \\
+\bottomrule
+\end{tabular}\par}
+\caption{Percentage of wrong acceptances caught when tests are run on the 5 to 30\% of accepted attempts that a signal ranks highest, at the natural mix: median judge, with the range over judges. Ties are broken at random. Signals that are undefined for a judge are left out of its row.}
+\label{tab:budget}
+\end{table}

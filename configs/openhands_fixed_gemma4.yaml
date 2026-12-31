@@ -1,0 +1,14 @@
+# Gemma 4 on Dataset 2. Same weights and prompt as on Dataset 1, served by Prime Intellect
+# instead of DeepInfra.
+base: openhands_fixed.yaml
+judges:
+  - name: gemma-4-26b-a4b-hf
+    backend: openai_compat
+    model: google/gemma-4-26B-A4B-it:primeintellect
+    base_url: https://router.huggingface.co/v1
+    api_key_env: HF_TOKEN
+    max_output_tokens: 512
+    price_in_per_mtok: 0.043
+    price_out_per_mtok: 0.156
+    repeats: 1
+    concurrency: 6

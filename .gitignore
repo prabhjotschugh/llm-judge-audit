@@ -1,43 +1,18 @@
-# Python
+# secrets
+.env
+
+# runtime
+logs/
+*.log
+*.errors.jsonl
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-.Python
-env/
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
+.venv/
+.ruff_cache/
+*.tar.gz
 
-# Virtual Environment
-verifier_env/
-venv/
-ENV/
-
-# Environment Variables
-.env
-.venv
-pip-log.txt
-pip-delete-this-directory.txt
-
-# IDEs
+# system and editor
+.DS_Store
+._*
 .vscode/
 .idea/
-*.swp
-*.swo
-
-# OS related
-.DS_Store
-Thumbs.db

@@ -1,0 +1,6 @@
+# Truncation control for dataset 2: 1000 characters per turn instead of 450 (same sample, same judges).
+# Only trajectories whose prompt still fits the context are judged (run_judges.py --max-prompt-chars 80000).
+base: openhands.yaml
+root: results/openhands_cap1000
+sample_root: results/openhands
+prompt: {max_chars_per_turn: 1000}

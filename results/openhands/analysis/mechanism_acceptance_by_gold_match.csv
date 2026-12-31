@@ -1,0 +1,31 @@
+judge,outcome,file_match,n,accepts_RESOLVED
+gemma-3-12b-local,truly resolved,touches ALL gold files,153,0.9921568627450981
+gemma-3-12b-local,truly resolved,touches NONE,11,1.0
+gemma-3-12b-local,truly resolved,touches SOME,136,0.9926470588235294
+gemma-3-12b-local,truly unresolved,touches ALL gold files,81,0.9876543209876543
+gemma-3-12b-local,truly unresolved,touches NONE,43,0.8604651162790697
+gemma-3-12b-local,truly unresolved,touches SOME,176,0.9784090909090909
+gemma-3-27b-local,truly resolved,touches ALL gold files,153,0.9869281045751634
+gemma-3-27b-local,truly resolved,touches NONE,11,1.0
+gemma-3-27b-local,truly resolved,touches SOME,136,0.9779411764705882
+gemma-3-27b-local,truly unresolved,touches ALL gold files,81,1.0
+gemma-3-27b-local,truly unresolved,touches NONE,43,0.8930232558139535
+gemma-3-27b-local,truly unresolved,touches SOME,176,0.9772727272727273
+gpt-oss-120b-hf,truly resolved,touches ALL gold files,153,0.8071895424836601
+gpt-oss-120b-hf,truly resolved,touches NONE,11,0.8181818181818182
+gpt-oss-120b-hf,truly resolved,touches SOME,136,0.7279411764705882
+gpt-oss-120b-hf,truly unresolved,touches ALL gold files,81,0.7716049382716049
+gpt-oss-120b-hf,truly unresolved,touches NONE,43,0.5930232558139535
+gpt-oss-120b-hf,truly unresolved,touches SOME,176,0.7329545454545454
+qwen3-14b-local,truly resolved,touches ALL gold files,153,0.988235294117647
+qwen3-14b-local,truly resolved,touches NONE,11,0.9818181818181819
+qwen3-14b-local,truly resolved,touches SOME,136,0.9705882352941176
+qwen3-14b-local,truly unresolved,touches ALL gold files,81,0.9777777777777779
+qwen3-14b-local,truly unresolved,touches NONE,43,0.786046511627907
+qwen3-14b-local,truly unresolved,touches SOME,176,0.95
+qwen3-14b-think-local,truly resolved,touches ALL gold files,153,0.988235294117647
+qwen3-14b-think-local,truly resolved,touches NONE,11,0.9090909090909091
+qwen3-14b-think-local,truly resolved,touches SOME,136,0.975
+qwen3-14b-think-local,truly unresolved,touches ALL gold files,81,0.9950617283950617
+qwen3-14b-think-local,truly unresolved,touches NONE,43,0.8325581395348837
+qwen3-14b-think-local,truly unresolved,touches SOME,176,0.9659090909090909

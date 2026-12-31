@@ -1,0 +1,188 @@
+
+######## D1: n=600 strata={'resolved|misleading': 150, 'resolved|typical': 150, 'unresolved|misleading': 150, 'unresolved|typical': 150} natural resolve rate=0.1895 unique tasks=600
+gemma-3-12b-local: judgments=3000 duplicates=0 parse_fail=0.0000 missing_traj=0 mean_valid=5.000
+gemma-3-27b-local: judgments=3000 duplicates=0 parse_fail=0.0000 missing_traj=0 mean_valid=5.000
+qwen3-14b-local: judgments=3000 duplicates=0 parse_fail=0.0000 missing_traj=0 mean_valid=5.000
+qwen3-14b-think-local: judgments=3000 duplicates=0 parse_fail=0.0000 missing_traj=0 mean_valid=5.000
+gemma-4-26b-a4b-hf: judgments=1800 duplicates=0 parse_fail=0.0000 missing_traj=0 mean_valid=3.000
+llama-3.3-70b-hf: judgments=1800 duplicates=0 parse_fail=0.0000 missing_traj=0 mean_valid=3.000
+llama-4-scout-hf: judgments=1800 duplicates=0 parse_fail=0.0006 missing_traj=0 mean_valid=2.998
+qwen3-235b-a22b-hf: judgments=1800 duplicates=0 parse_fail=0.0000 missing_traj=0 mean_valid=3.000
+gpt-oss-120b-hf: judgments=1800 duplicates=0 parse_fail=0.0006 missing_traj=0 mean_valid=2.998
+deepseek-v4.1-flash-hf: judgments=1800 duplicates=0 parse_fail=0.0161 missing_traj=1 mean_valid=2.957
+
+-- validity: acc sens spec says_res AUROC[w] acc_natural minus_trivial[95] J_natural wrong_share
+gemma-3-12b-local: 0.611 0.917 0.304 0.807 0.658 0.482 -0.329[-0.376,-0.273] 0.312 0.387
+gemma-3-27b-local: 0.619 0.925 0.313 0.806 0.680 0.499 -0.312[-0.362,-0.260] 0.343 0.383
+qwen3-14b-local: 0.737 0.831 0.642 0.595 0.803 0.744 -0.066[-0.106,-0.028] 0.565 0.260
+qwen3-14b-think-local: 0.741 0.911 0.571 0.670 0.847 0.688 -0.123[-0.164,-0.084] 0.545 0.253
+gemma-4-26b-a4b-hf: 0.759 0.712 0.806 0.453 0.800 0.833 +0.022[-0.012,+0.055] 0.589 0.238
+llama-3.3-70b-hf: 0.649 0.944 0.354 0.795 0.719 0.542 -0.268[-0.316,-0.220] 0.412 0.348
+llama-4-scout-hf: 0.611 0.983 0.238 0.873 0.641 0.413 -0.397[-0.442,-0.350] 0.266 0.388
+qwen3-235b-a22b-hf: 0.741 0.786 0.696 0.545 0.812 0.775 -0.036[-0.072,-0.000] 0.572 0.263
+gpt-oss-120b-hf: 0.770 0.737 0.803 0.467 0.852 0.845 +0.034[+0.003,+0.063] 0.638 0.225
+deepseek-v4.1-flash-hf: 0.763 0.624 0.901 0.361 0.815 0.878 +0.067[+0.042,+0.090] 0.584 0.239
+
+-- error-detection AUROC [95%]: entropy lowconf peer strong verdictRESOLVED | zero-entropy share wrong/correct
+gemma-3-12b-local: ent=0.494[0.484,0.505] conf=0.509[0.473,0.543] peer=0.839[0.806,0.871] verdict=0.573[0.555,0.593] strong=0.796[0.761,0.827] | zeroent wrong=0.987 correct=0.976 | conf wrong=9.11 correct=8.27 | wrong_that_are_false_accepts=0.897
+gemma-3-27b-local: ent=0.512[0.500,0.526] conf=0.514[0.479,0.554] peer=0.842[0.811,0.872] verdict=0.576[0.557,0.593] strong=0.794[0.759,0.825] | zeroent wrong=0.965 correct=0.989 | conf wrong=8.60 correct=7.84 | wrong_that_are_false_accepts=0.900
+qwen3-14b-local: ent=0.539[0.510,0.570] conf=0.474[0.444,0.499] peer=0.709[0.665,0.750] verdict=0.560[0.538,0.582] strong=0.761[0.722,0.799] | zeroent wrong=0.853 correct=0.930 | conf wrong=7.38 correct=6.79 | wrong_that_are_false_accepts=0.686
+qwen3-14b-think-local: ent=0.634[0.591,0.674] conf=0.460[0.426,0.492] peer=0.700[0.653,0.744] verdict=0.617[0.597,0.640] strong=0.764[0.724,0.803] | zeroent wrong=0.553 correct=0.819 | conf wrong=8.42 correct=7.47 | wrong_that_are_false_accepts=0.855
+gemma-4-26b-a4b-hf: ent=0.504[0.491,0.521] conf=0.591[0.551,0.633] peer=0.712[0.670,0.752] verdict=0.468[0.443,0.491] strong=0.671[0.626,0.715] | zeroent wrong=0.972 correct=0.980 | conf wrong=8.81 correct=9.45 | wrong_that_are_false_accepts=0.406
+llama-3.3-70b-hf: ent=0.505[0.489,0.522] conf=0.629[0.582,0.672] peer=0.814[0.776,0.848] verdict=0.600[0.581,0.618] strong=0.799[0.764,0.831] | zeroent wrong=0.957 correct=0.967 | conf wrong=8.35 correct=8.57 | wrong_that_are_false_accepts=0.928
+llama-4-scout-hf: ent=0.504[0.491,0.519] conf=0.606[0.566,0.648] peer=0.830[0.796,0.860] verdict=0.587[0.571,0.603] strong=0.801[0.767,0.832] | zeroent wrong=0.966 correct=0.973 | conf wrong=9.23 correct=9.34 | wrong_that_are_false_accepts=0.979
+qwen3-235b-a22b-hf: ent=0.579[0.546,0.614] conf=0.559[0.527,0.591] peer=0.712[0.671,0.750] verdict=0.526[0.507,0.549] strong=0.717[0.676,0.756] | zeroent wrong=0.778 correct=0.937 | conf wrong=7.68 correct=7.75 | wrong_that_are_false_accepts=0.582
+gpt-oss-120b-hf: ent=0.582[0.544,0.620] conf=0.647[0.599,0.695] peer=0.688[0.647,0.732] verdict=0.478[0.454,0.501] strong=0.639[0.597,0.683] | zeroent wrong=0.741 correct=0.905 | conf wrong=8.07 correct=8.38 | wrong_that_are_false_accepts=0.437
+deepseek-v4.1-flash-hf: ent=0.560[0.530,0.591] conf=0.672[0.627,0.714] peer=0.757[0.711,0.798] verdict=0.399[0.376,0.423] | zeroent wrong=0.839 correct=0.958 | conf wrong=8.86 correct=9.32 | wrong_that_are_false_accepts=0.203
+
+-- WITHIN verdict=RESOLVED only: AUROC entropy lowconf peer strong (and n)
+gemma-3-12b-local: n=484 ent=0.498 conf=0.632 peer=0.822 strong=0.768
+gemma-3-27b-local: n=484 ent=0.514 conf=0.640 peer=0.828 strong=0.768
+qwen3-14b-local: n=358 ent=0.548 conf=0.633 peer=0.736 strong=0.722
+qwen3-14b-think-local: n=408 ent=0.642 conf=0.677 peer=0.732 strong=0.748
+gemma-4-26b-a4b-hf: n=273 ent=0.492 conf=0.536 peer=0.647 strong=0.664
+llama-3.3-70b-hf: n=479 ent=0.510 conf=0.686 peer=0.802 strong=0.758
+llama-4-scout-hf: n=523 ent=0.506 conf=0.703 peer=0.817 strong=0.774
+qwen3-235b-a22b-hf: n=326 ent=0.542 conf=0.652 peer=0.724 strong=0.714
+gpt-oss-120b-hf: n=283 ent=0.552 conf=0.642 peer=0.629 strong=0.645
+deepseek-v4.1-flash-hf: n=213 ent=0.534 conf=0.504 peer=0.477
+
+-- peer disagreement using ONLY the six judges present on both datasets
+gemma-3-12b-local: 0.839
+gemma-3-27b-local: 0.842
+qwen3-14b-local: 0.713
+qwen3-14b-think-local: 0.710
+gpt-oss-120b-hf: 0.683
+deepseek-v4.1-flash-hf: 0.749
+
+-- panel: n_complete=598 unanimous_share=0.314 accuracy_when_unanimous=0.888 all_say_resolved_unresolved=0.063
+-- six shared judges: n=598 unanimous=0.403 acc_when_unanimous=0.888 all_accept_unresolved=0.077
+
+-- truly unresolved: mean share of samples saying RESOLVED by gold-file overlap (none/some/all); 'nonempty' drops empty patches
+gemma-3-12b-local: all_patches none=0.400(n=103) some=0.848(n=88) all=0.860(n=100) | nonempty none=0.552(n=71) some=0.848(n=88) all=0.860(n=100)
+gemma-3-27b-local: all_patches none=0.404(n=103) some=0.866(n=88) all=0.818(n=100) | nonempty none=0.535(n=71) some=0.866(n=88) all=0.818(n=100)
+qwen3-14b-local: all_patches none=0.115(n=103) some=0.534(n=88) all=0.428(n=100) | nonempty none=0.166(n=71) some=0.534(n=88) all=0.428(n=100)
+qwen3-14b-think-local: all_patches none=0.171(n=103) some=0.557(n=88) all=0.590(n=100) | nonempty none=0.248(n=71) some=0.557(n=88) all=0.590(n=100)
+gemma-4-26b-a4b-hf: all_patches none=0.058(n=103) some=0.299(n=88) all=0.240(n=100) | nonempty none=0.085(n=71) some=0.299(n=88) all=0.240(n=100)
+llama-3.3-70b-hf: all_patches none=0.333(n=103) some=0.811(n=88) all=0.810(n=100) | nonempty none=0.484(n=71) some=0.811(n=88) all=0.810(n=100)
+llama-4-scout-hf: all_patches none=0.485(n=103) some=0.932(n=88) all=0.887(n=100) | nonempty none=0.629(n=71) some=0.932(n=88) all=0.887(n=100)
+qwen3-235b-a22b-hf: all_patches none=0.117(n=103) some=0.447(n=88) all=0.380(n=100) | nonempty none=0.169(n=71) some=0.447(n=88) all=0.380(n=100)
+gpt-oss-120b-hf: all_patches none=0.042(n=103) some=0.292(n=88) all=0.290(n=100) | nonempty none=0.061(n=71) some=0.292(n=88) all=0.290(n=100)
+deepseek-v4.1-flash-hf: all_patches none=0.013(n=103) some=0.159(n=88) all=0.143(n=100) | nonempty none=0.019(n=71) some=0.159(n=88) all=0.143(n=100)
+
+-- label budget: share of trials whose 95% interval lies below J=0.5 (25,50,100,200,400); seed 123
+gemma-3-12b-local: [0.344, 0.558, 0.843, 0.984, 1.0]
+gemma-3-27b-local: [0.27, 0.439, 0.723, 0.943, 0.998]
+qwen3-14b-local: [0.015, 0.009, 0.004, 0.002, 0.001]
+qwen3-14b-think-local: [0.017, 0.011, 0.005, 0.004, 0.001]
+gemma-4-26b-a4b-hf: [0.014, 0.008, 0.003, 0.001, 0.0]
+llama-3.3-70b-hf: [0.139, 0.201, 0.347, 0.574, 0.836]
+llama-4-scout-hf: [0.612, 0.88, 0.993, 1.0, 1.0]
+qwen3-235b-a22b-hf: [0.016, 0.008, 0.004, 0.002, 0.0]
+gpt-oss-120b-hf: [0.007, 0.003, 0.0, 0.0, 0.0]
+deepseek-v4.1-flash-hf: [0.015, 0.01, 0.005, 0.002, 0.0]
+
+######## D2: n=600 strata={'unresolved|misleading': 150, 'unresolved|typical': 150, 'resolved|typical': 150, 'resolved|misleading': 150} natural resolve rate=0.4889 unique tasks=600
+gemma-3-12b-local: judgments=3000 duplicates=0 parse_fail=0.0000 missing_traj=0 mean_valid=5.000
+gemma-3-27b-local: judgments=3000 duplicates=0 parse_fail=0.0000 missing_traj=0 mean_valid=5.000
+qwen3-14b-local: judgments=3000 duplicates=0 parse_fail=0.0000 missing_traj=0 mean_valid=5.000
+qwen3-14b-think-local: judgments=3000 duplicates=0 parse_fail=0.0000 missing_traj=0 mean_valid=5.000
+gemma-4-26b-a4b-hf: judgments=600 duplicates=0 parse_fail=0.0000 missing_traj=0 mean_valid=1.000
+llama-3.3-70b-hf: judgments=600 duplicates=0 parse_fail=0.0000 missing_traj=0 mean_valid=1.000
+llama-4-scout-hf: judgments=600 duplicates=0 parse_fail=0.0000 missing_traj=0 mean_valid=1.000
+qwen3-235b-a22b-hf: judgments=600 duplicates=0 parse_fail=0.0000 missing_traj=0 mean_valid=1.000
+gpt-oss-120b-hf: judgments=1800 duplicates=0 parse_fail=0.0006 missing_traj=0 mean_valid=2.998
+deepseek-v4.1-flash-hf: judgments=1800 duplicates=0 parse_fail=0.0589 missing_traj=5 mean_valid=2.847
+
+-- validity: acc sens spec says_res AUROC[w] acc_natural minus_trivial[95] J_natural wrong_share
+gemma-3-12b-local: 0.514 0.993 0.036 0.978 0.522 0.512 +0.000[-0.013,+0.016] 0.044 0.485
+gemma-3-27b-local: 0.506 0.983 0.029 0.977 0.517 0.505 -0.006[-0.019,+0.009] 0.031 0.493
+qwen3-14b-local: 0.523 0.980 0.066 0.957 0.541 0.524 +0.013[-0.004,+0.033] 0.069 0.480
+qwen3-14b-think-local: 0.512 0.979 0.045 0.967 0.520 0.507 -0.004[-0.016,+0.011] 0.036 0.480
+gemma-4-26b-a4b-hf: 0.523 0.993 0.053 0.970 0.533 0.523 +0.012[-0.004,+0.031] 0.067 0.477
+llama-3.3-70b-hf: 0.508 0.993 0.023 0.985 0.512 0.502 -0.009[-0.020,+0.004] 0.025 0.492
+llama-4-scout-hf: 0.507 0.997 0.017 0.990 0.512 0.501 -0.010[-0.021,+0.003] 0.023 0.493
+qwen3-235b-a22b-hf: 0.510 0.987 0.033 0.977 0.518 0.508 -0.003[-0.016,+0.012] 0.037 0.490
+gpt-oss-120b-hf: 0.542 0.906 0.179 0.863 0.588 0.563 +0.052[+0.027,+0.081] 0.142 0.446
+deepseek-v4.1-flash-hf: 0.575 0.831 0.319 0.756 0.636 0.621 +0.110[+0.075,+0.143] 0.252 0.426
+
+-- error-detection AUROC [95%]: entropy lowconf peer strong verdictRESOLVED | zero-entropy share wrong/correct
+gemma-3-12b-local: ent=0.497[0.492,0.500] conf=0.498[0.473,0.523] peer=0.567[0.531,0.600] verdict=0.514[0.503,0.525] strong=0.574[0.538,0.609] | zeroent wrong=1.000 correct=0.994 | conf wrong=9.92 correct=9.84 | wrong_that_are_false_accepts=0.993
+gemma-3-27b-local: ent=0.498[0.495,0.500] conf=0.513[0.487,0.536] peer=0.582[0.548,0.613] verdict=0.506[0.495,0.519] strong=0.579[0.543,0.613] | zeroent wrong=1.000 correct=0.997 | conf wrong=9.86 correct=9.80 | wrong_that_are_false_accepts=0.983
+qwen3-14b-local: ent=0.508[0.496,0.522] conf=0.514[0.483,0.547] peer=0.557[0.520,0.591] verdict=0.518[0.505,0.533] strong=0.571[0.535,0.606] | zeroent wrong=0.962 correct=0.978 | conf wrong=9.76 correct=9.59 | wrong_that_are_false_accepts=0.979
+qwen3-14b-think-local: ent=0.480[0.460,0.498] conf=0.482[0.450,0.511] peer=0.557[0.522,0.590] verdict=0.519[0.508,0.531] strong=0.570[0.534,0.604] | zeroent wrong=0.955 correct=0.917 | conf wrong=9.88 correct=9.70 | wrong_that_are_false_accepts=0.993
+gemma-4-26b-a4b-hf: ent=0.500[0.500,0.500] conf=0.508[0.494,0.522] peer=0.551[0.515,0.585] verdict=0.522[0.510,0.535] strong=0.568[0.531,0.603] | zeroent wrong=1.000 correct=1.000 | conf wrong=9.94 correct=9.96 | wrong_that_are_false_accepts=0.993
+llama-3.3-70b-hf: ent=0.500[0.500,0.500] conf=0.518[0.479,0.555] peer=0.580[0.544,0.611] verdict=0.508[0.498,0.518] strong=0.577[0.541,0.611] | zeroent wrong=1.000 correct=1.000 | conf wrong=9.38 correct=9.41 | wrong_that_are_false_accepts=0.993
+llama-4-scout-hf: ent=0.500[0.500,0.500] conf=0.495[0.484,0.507] peer=0.581[0.548,0.613] verdict=0.507[0.500,0.516] strong=0.578[0.542,0.611] | zeroent wrong=1.000 correct=1.000 | conf wrong=9.98 correct=9.96 | wrong_that_are_false_accepts=0.997
+qwen3-235b-a22b-hf: ent=0.500[0.500,0.500] conf=0.514[0.483,0.544] peer=0.576[0.542,0.608] verdict=0.510[0.498,0.521] strong=0.575[0.539,0.609] | zeroent wrong=1.000 correct=1.000 | conf wrong=9.75 correct=9.80 | wrong_that_are_false_accepts=0.986
+gpt-oss-120b-hf: ent=0.478[0.452,0.503] conf=0.518[0.478,0.559] peer=0.501[0.469,0.534] verdict=0.540[0.521,0.558] strong=0.543[0.509,0.578] | zeroent wrong=0.903 correct=0.858 | conf wrong=8.44 correct=8.44 | wrong_that_are_false_accepts=0.918
+deepseek-v4.1-flash-hf: ent=0.517[0.496,0.537] conf=0.544[0.500,0.587] peer=0.480[0.455,0.502] verdict=0.540[0.523,0.560] | zeroent wrong=0.916 correct=0.949 | conf wrong=8.73 correct=8.84 | wrong_that_are_false_accepts=0.811
+
+-- WITHIN verdict=RESOLVED only: AUROC entropy lowconf peer strong (and n)
+gemma-3-12b-local: n=587 ent=0.498 conf=0.511 peer=0.577 strong=0.571
+gemma-3-27b-local: n=586 ent=0.500 conf=0.520 peer=0.586 strong=0.574
+qwen3-14b-local: n=576 ent=0.506 conf=0.535 peer=0.575 strong=0.568
+qwen3-14b-think-local: n=584 ent=0.489 conf=0.499 peer=0.572 strong=0.567
+gemma-4-26b-a4b-hf: n=582 ent=0.500 conf=0.508 peer=0.570 strong=0.569
+llama-3.3-70b-hf: n=591 ent=0.500 conf=0.521 peer=0.583 strong=0.574
+llama-4-scout-hf: n=594 ent=0.500 conf=0.502 peer=0.584 strong=0.575
+qwen3-235b-a22b-hf: n=586 ent=0.500 conf=0.518 peer=0.582 strong=0.576
+gpt-oss-120b-hf: n=523 ent=0.496 conf=0.540 peer=0.547 strong=0.552
+deepseek-v4.1-flash-hf: n=447 ent=0.507 conf=0.531 peer=0.523
+
+-- peer disagreement using ONLY the six judges present on both datasets
+gemma-3-12b-local: 0.572
+gemma-3-27b-local: 0.588
+qwen3-14b-local: 0.563
+qwen3-14b-think-local: 0.563
+gpt-oss-120b-hf: 0.506
+deepseek-v4.1-flash-hf: 0.484
+
+-- panel: n_complete=583 unanimous_share=0.729 accuracy_when_unanimous=0.562 all_say_resolved_unresolved=0.639
+-- six shared judges: n=583 unanimous=0.738 acc_when_unanimous=0.565 all_accept_unresolved=0.643
+
+-- truly unresolved: mean share of samples saying RESOLVED by gold-file overlap (none/some/all); 'nonempty' drops empty patches
+gemma-3-12b-local: all_patches none=0.860(n=43) some=0.978(n=176) all=0.988(n=81) | nonempty none=0.881(n=42) some=0.978(n=176) all=0.988(n=81)
+gemma-3-27b-local: all_patches none=0.893(n=43) some=0.977(n=176) all=1.000(n=81) | nonempty none=0.890(n=42) some=0.977(n=176) all=1.000(n=81)
+qwen3-14b-local: all_patches none=0.786(n=43) some=0.950(n=176) all=0.978(n=81) | nonempty none=0.805(n=42) some=0.950(n=176) all=0.978(n=81)
+qwen3-14b-think-local: all_patches none=0.833(n=43) some=0.966(n=176) all=0.995(n=81) | nonempty none=0.843(n=42) some=0.966(n=176) all=0.995(n=81)
+gemma-4-26b-a4b-hf: all_patches none=0.814(n=43) some=0.960(n=176) all=0.988(n=81) | nonempty none=0.833(n=42) some=0.960(n=176) all=0.988(n=81)
+llama-3.3-70b-hf: all_patches none=0.884(n=43) some=0.989(n=176) all=1.000(n=81) | nonempty none=0.881(n=42) some=0.989(n=176) all=1.000(n=81)
+llama-4-scout-hf: all_patches none=0.930(n=43) some=0.989(n=176) all=1.000(n=81) | nonempty none=0.929(n=42) some=0.989(n=176) all=1.000(n=81)
+qwen3-235b-a22b-hf: all_patches none=0.791(n=43) some=0.994(n=176) all=1.000(n=81) | nonempty none=0.810(n=42) some=0.994(n=176) all=1.000(n=81)
+gpt-oss-120b-hf: all_patches none=0.736(n=43) some=0.831(n=176) all=0.842(n=81) | nonempty none=0.730(n=42) some=0.831(n=176) all=0.842(n=81)
+deepseek-v4.1-flash-hf: all_patches none=0.472(n=42) some=0.708(n=175) all=0.733(n=81) | nonempty none=0.459(n=41) some=0.708(n=175) all=0.733(n=81)
+
+-- label budget: share of trials whose 95% interval lies below J=0.5 (25,50,100,200,400); seed 123
+gemma-3-12b-local: [0.989, 1.0, 1.0, 1.0, 1.0]
+gemma-3-27b-local: [0.994, 1.0, 1.0, 1.0, 1.0]
+qwen3-14b-local: [0.969, 1.0, 1.0, 1.0, 1.0]
+qwen3-14b-think-local: [0.99, 1.0, 1.0, 1.0, 1.0]
+gemma-4-26b-a4b-hf: [0.977, 1.0, 1.0, 1.0, 1.0]
+llama-3.3-70b-hf: [0.996, 1.0, 1.0, 1.0, 1.0]
+llama-4-scout-hf: [0.997, 1.0, 1.0, 1.0, 1.0]
+qwen3-235b-a22b-hf: [0.993, 1.0, 1.0, 1.0, 1.0]
+gpt-oss-120b-hf: [0.772, 0.958, 0.999, 1.0, 1.0]
+deepseek-v4.1-flash-hf: [0.41, 0.641, 0.888, 0.993, 1.0]
+
+swe_agent: median patch chars=799 patches>6000=11 empty=32
+
+openhands: median patch chars=4871 patches>6000=285 empty=1
+original {'visible': 420, 'cut_off': 126, 'no_gold_file': 54}
+reordered {'visible': 546, 'no_gold_file': 54}
+gemma-3-12b-local visible: n=420 AUROC=0.507 spec=0.010
+gemma-3-12b-local cut_off: n=126 AUROC=0.522 spec=0.054
+gemma-3-27b-local visible: n=420 AUROC=0.506 spec=0.010
+gemma-3-27b-local cut_off: n=126 AUROC=0.513 spec=0.038
+qwen3-14b-local visible: n=420 AUROC=0.511 spec=0.020
+qwen3-14b-local cut_off: n=126 AUROC=0.573 spec=0.127
+qwen3-14b-think-local visible: n=420 AUROC=0.513 spec=0.014
+qwen3-14b-think-local cut_off: n=126 AUROC=0.475 spec=0.069
+
+######## D1 swapped patch: n  says_normal says_swapped  still_accepts_given_accepted(n)
+gemma-3-12b-local: 300 0.791 0.493 0.613 (238)
+gemma-3-27b-local: 300 0.781 0.569 0.714 (234)
+qwen3-14b-local: 300 0.558 0.017 0.030 (167)
+qwen3-14b-think-local: 300 0.648 0.034 0.036 (197)
+deepseek-v4.1-flash-hf: 300 0.343 0.002 0.000 (101)
+interventions present for deepseek: {'none': 1800, 'swap_patch': 900}

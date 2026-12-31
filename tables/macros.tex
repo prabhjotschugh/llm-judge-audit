@@ -1,0 +1,6 @@
+% Needs \usepackage{booktabs,xcolor,colortbl}
+% An identifier on two lines, for table cells.
+\newcommand{\mdl}[2]{\begin{tabular}[c]{@{}l@{}}#1\\[-2pt]#2\end{tabular}}
+% A value with its interval underneath.
+\newcommand{\ci}[2]{\begin{tabular}[c]{@{}c@{}}#1\\[-2pt]{\color{black!65}[#2]}\end{tabular}}
+\newcommand{\cis}[2]{\begin{tabular}[c]{@{}c@{}}#1\\[-3pt]{\tiny\color{black!65}[#2]}\end{tabular}}

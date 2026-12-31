@@ -1,0 +1,132 @@
+# Experiment configuration. Every run is fully described by this file + the dataset revision.
+root: results/swe_agent
+
+dataset:
+  name: nebius/SWE-agent-trajectories
+  revision: null          # optional: a dataset commit sha; the drawn sample itself is in sample.parquet
+
+sampling:
+  n_total: 600            # 4 strata x 150 (outcome x cue band)
+  seed: 20261116
+  max_formatted_chars: 80000   # ~23k tokens; keeps prompt + reasoning inside a 32k context
+  misleading_quantile: 0.25
+  n_folds: 5
+
+prompt:
+  variant: base
+  max_chars_per_turn: 2000
+  show_patch: true        # the judge sees the final patch (set false to ablate)
+  max_patch_chars: 6000
+
+repeats: 5                # samples per (judge, trajectory); judges may override
+
+# Judges. Hugging Face routes use the ":provider" suffix to pin the provider; prices are USD per million tokens.
+judges:
+  # -- 2 large open models through Hugging Face Inference Providers -------------------
+  - name: gpt-oss-120b-hf
+    backend: openai_compat
+    model: openai/gpt-oss-120b:deepinfra     # ":provider" pins the cheapest listed provider
+    price_in_per_mtok: 0.037
+    price_out_per_mtok: 0.17
+    base_url: https://router.huggingface.co/v1
+    api_key_env: HF_TOKEN
+    max_output_tokens: 4096        # reasoning model
+    repeats: 3                     # three samples on API routes, five on local models
+    request_timeout_s: 180         # DeepInfra hung 8 requests for 10 min each on the full run
+    concurrency: 4
+  # DeepInfra: $0.10/$0.32 per M tokens, 131k context (checked live, Nov 2026; prices drift: re-check
+  # with `python run_judges.py --dry-run`). NOT novita: its 12,288-token context fails on 18% of our prompts.
+  - name: llama-3.3-70b-hf
+    backend: openai_compat
+    model: meta-llama/Llama-3.3-70B-Instruct:deepinfra
+    base_url: https://router.huggingface.co/v1
+    api_key_env: HF_TOKEN
+    max_output_tokens: 512
+    price_in_per_mtok: 0.10
+    price_out_per_mtok: 0.32
+    repeats: 3
+    concurrency: 2                 # DeepInfra returned HTTP 429 on this model during testing
+
+  # Prices = DeepInfra listing on HF router, checked live Nov 2026. Non-reasoning, so short answers.
+  - name: gemma-4-26b-a4b-hf
+    backend: openai_compat
+    model: google/gemma-4-26B-A4B-it:deepinfra   # thinking is opt-in for Gemma-4; we send no system prompt
+    base_url: https://router.huggingface.co/v1
+    api_key_env: HF_TOKEN
+    max_output_tokens: 512
+    price_in_per_mtok: 0.07
+    price_out_per_mtok: 0.34
+    repeats: 3
+    concurrency: 4
+  - name: qwen3-235b-a22b-hf
+    backend: openai_compat
+    model: Qwen/Qwen3-235B-A22B-Instruct-2507:deepinfra   # the 2507 Instruct build does not think
+    base_url: https://router.huggingface.co/v1
+    api_key_env: HF_TOKEN
+    max_output_tokens: 512
+    price_in_per_mtok: 0.09
+    price_out_per_mtok: 0.55
+    repeats: 3
+    concurrency: 4
+  - name: llama-4-scout-hf
+    backend: openai_compat
+    model: meta-llama/Llama-4-Scout-17B-16E-Instruct:deepinfra
+    base_url: https://router.huggingface.co/v1
+    api_key_env: HF_TOKEN
+    max_output_tokens: 512
+    price_in_per_mtok: 0.10
+    price_out_per_mtok: 0.30
+    repeats: 3
+    concurrency: 4
+
+  # -- 3 small open judges (<= 27B) served locally with vLLM ---------------------------
+  # Served one model at a time by scripts/run_local_judges.sh
+  - name: gemma-3-27b-local
+    backend: openai_compat
+    model: google/gemma-3-27b-it
+    base_url: http://localhost:8001/v1
+    api_key_env: VLLM_API_KEY
+    max_output_tokens: 512
+    samples_per_request: 5         # vLLM shares the prefill across the n samples
+    concurrency: 8
+  - name: gemma-3-12b-local
+    backend: openai_compat
+    model: google/gemma-3-12b-it
+    base_url: http://localhost:8003/v1
+    api_key_env: VLLM_API_KEY
+    max_output_tokens: 512
+    samples_per_request: 5
+    concurrency: 8
+  - name: qwen3-14b-local
+    backend: openai_compat
+    model: Qwen/Qwen3-14B
+    base_url: http://localhost:8002/v1
+    api_key_env: VLLM_API_KEY
+    max_output_tokens: 512
+    samples_per_request: 5
+    concurrency: 8
+    extra_body: {chat_template_kwargs: {enable_thinking: false}}
+  # Same weights, thinking on.
+  - name: qwen3-14b-think-local
+    backend: openai_compat
+    model: Qwen/Qwen3-14B
+    base_url: http://localhost:8002/v1
+    api_key_env: VLLM_API_KEY
+    max_output_tokens: 6000
+    samples_per_request: 5
+    concurrency: 8
+    extra_body: {chat_template_kwargs: {enable_thinking: true}}
+
+  # -- ABLATIONS (names start with abl-; disabled so default runs skip them; the main analysis excludes them) ----------
+  # Token-probability confidence: one sample each, logprobs of the verdict token.
+  - {name: abl-gemma-3-27b-logprob, enabled: false, backend: openai_compat, model: google/gemma-3-27b-it, base_url: "http://localhost:8001/v1", api_key_env: VLLM_API_KEY, max_output_tokens: 128, repeats: 1, logprobs: true}
+  - {name: abl-gemma-3-12b-logprob, enabled: false, backend: openai_compat, model: google/gemma-3-12b-it, base_url: "http://localhost:8003/v1", api_key_env: VLLM_API_KEY, max_output_tokens: 128, repeats: 1, logprobs: true}
+  - {name: abl-qwen3-14b-logprob, enabled: false, backend: openai_compat, model: Qwen/Qwen3-14B, base_url: "http://localhost:8002/v1", api_key_env: VLLM_API_KEY, max_output_tokens: 128, repeats: 1, logprobs: true, extra_body: {chat_template_kwargs: {enable_thinking: false}}}
+  # Temperature sweep (the main runs use 1.0): is "consistent errors" a temperature artifact?
+  - {name: abl-gemma-3-27b-t0.3, enabled: false, backend: openai_compat, model: google/gemma-3-27b-it, base_url: "http://localhost:8001/v1", api_key_env: VLLM_API_KEY, max_output_tokens: 512, samples_per_request: 5, concurrency: 8, temperature: 0.3}
+  - {name: abl-gemma-3-27b-t1.5, enabled: false, backend: openai_compat, model: google/gemma-3-27b-it, base_url: "http://localhost:8001/v1", api_key_env: VLLM_API_KEY, max_output_tokens: 512, samples_per_request: 5, concurrency: 8, temperature: 1.5}
+  - {name: abl-qwen3-14b-think-t0.3, enabled: false, backend: openai_compat, model: Qwen/Qwen3-14B, base_url: "http://localhost:8002/v1", api_key_env: VLLM_API_KEY, max_output_tokens: 6000, samples_per_request: 5, concurrency: 8, temperature: 0.3, extra_body: {chat_template_kwargs: {enable_thinking: true}}}
+  - {name: abl-qwen3-14b-think-t1.5, enabled: false, backend: openai_compat, model: Qwen/Qwen3-14B, base_url: "http://localhost:8002/v1", api_key_env: VLLM_API_KEY, max_output_tokens: 6000, samples_per_request: 5, concurrency: 8, temperature: 1.5, extra_body: {chat_template_kwargs: {enable_thinking: true}}}
+
+  # -- second judge used as a warning signal; disabled by default, run explicitly with --judge ------------------------
+  - {name: deepseek-v4.1-flash-hf, enabled: false, backend: openai_compat, model: "deepseek-ai/DeepSeek-V4.1-Flash-1214:deepinfra", base_url: "https://router.huggingface.co/v1", api_key_env: HF_TOKEN, max_output_tokens: 16000, repeats: 3, concurrency: 24, request_timeout_s: 240, price_in_per_mtok: 0.098, price_out_per_mtok: 0.294}
